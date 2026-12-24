@@ -13,7 +13,7 @@
                    << PAGE_SHIFT)
 
 #define invlpg(param_addr) \
-    asm volatile("invlpg (%[addr])" ::[addr] "r"(param_addr))
+    asm volatile("invlpg (%[addr])" ::[addr] "r"(param_addr) : "memory")
 
 #define wrcr3(pml4) asm volatile("mov %0, %%cr3\n" ::"r"(pml4) : "memory")
 
